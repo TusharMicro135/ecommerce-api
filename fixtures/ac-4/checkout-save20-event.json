@@ -1,0 +1,31 @@
+{
+  "ticket": "AC-4",
+  "timestamp": "2026-06-17T09:02:18.487Z",
+  "timestampAsiaKolkata": "2026-06-17 14:32:18.487",
+  "user": {
+    "id": "7d0c6c3c-13f7-4df9-854c-8f31b09d9f42",
+    "email": "priya.shah+prodtest@acme.example",
+    "sessionId": "sess_01JY7FNRQ7VDK5T7ZWKQJMBWM4"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/checkout",
+    "requestId": "req_7f3a91e2b4c84f01",
+    "correlationId": "corr_9b42c1a77e3d4aa8",
+    "traceId": "f5db0bff4fc14a0ba0ddfe9ddeffbb08",
+    "payload": {
+      "cartId": "cart_01JY7FP9VVT9W1K6T63Q2JEXWQ",
+      "userId": "7d0c6c3c-13f7-4df9-854c-8f31b09d9f42",
+      "discountCode": "SAVE20",
+      "paymentMethodId": "pm_card_visa_4242",
+      "transactionId": "chk_01JY7FQH8W4ZS9M2N6KT3A5C8R"
+    }
+  },
+  "response": {
+    "status": 500,
+    "durationMs": 184,
+    "error": "TypeError: Cannot read properties of null (reading 'percentage')"
+  },
+  "release": "ecommerce-api@2.18.4",
+  "environment": "production"
+}
