@@ -1,11 +1,12 @@
 import express from 'express';
 import * as Sentry from '@sentry/node';
 import { checkout } from './controllers/checkoutController.js';
+import checkoutRouter from './routes/checkout.js';
 
 const app = express();
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
-  release: 'ecommerce-api@2.18.4',
+  release: 'ecommerce-api@2.4.0',
   environment: process.env.NODE_ENV || 'production',
   tracesSampleRate: 1.0,
 });
@@ -17,13 +18,14 @@ app.use((req, _res, next) => {
 });
 
 app.post('/api/v1/checkout', checkout);
+app.use(checkoutRouter);
 
 app.use((error, req, res, _next) => {
   Sentry.withScope((scope) => {
     const ctx = error.checkoutContext || {};
     scope.setUser({ id: ctx.userId });
     scope.setTags({
-      service: 'checkout-api',
+      service: 'checkout-service',
       transaction_id: ctx.transactionId,
       request_id: ctx.requestId,
       correlation_id: ctx.correlationId,
